@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "type": "fighter",
+    "size": 90,
+    "label": "战斗机A",
+    "position": { "x": 0.2, "y": 0.2 },
+    "visible": true
+  },
+  {
+    "id": 2,
+    "type": "spaa",
+    "size": 70,
+    "label": "防空车B",
+    "position": { "x": 0.5, "y": 0.5 },
+    "visible": true
+  }
+]
