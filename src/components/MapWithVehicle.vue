@@ -54,13 +54,13 @@
             {{ player.label }}
           </div>
           <!-- 高度速度标签行 -->
-          <div v-if="showHeight && player.high !== undefined" class="label-height">
+          <div v-if="showHeight && player.high !== undefined" class="label-height" >
             H : {{ player.high }} m [ {{ player.speed }} km/h ]
           </div>
-          <!-- 速度标签行 -->
-          <!-- <div v-if="showSpeed && player.speed !== undefined" class="label-speed">
-            {{ player.speed }} km/h
-          </div> -->
+          <!-- 装填保护标签行 -->
+          <div v-if="showReload && player.reload !== undefined" class="label-reload">
+            {{ player.reload }}   {{player.protect_string}}
+          </div>
         </div>
 
       </div>
@@ -133,14 +133,14 @@
         高度+速度[空战]
       </label>
       
-      <!-- 速度标签开关 -->
-      <!-- <label>
+      <!-- 无敌和装填开关 -->
+      <label>
         <input 
           type="checkbox" 
-          v-model="showSpeed"
+          v-model="showReload"
         >
-        显示速度
-      </label> -->
+        装填+保护[陆战]
+      </label>
     </div>
 
   </div>
@@ -170,14 +170,18 @@ export default {
     // 载具配置
     const INITIAL_VEHICLE_SIZE = 30;
     
-    // 新增响应式变量：控制显示玩家ID和载具名称
+    // 控制显示玩家ID和载具名称
     const showPlayerId = ref(false);
     const showVehicleName = ref(true);
 
-    // 新增响应式变量：控制显示高度和速度标签
+    // 控制显示高度和速度标签
     const showHeight = ref(false);
     //const showSpeed = ref(false);
 
+    //装填保护标签
+    const showReload = ref(false);
+
+    //图标匹配
     const vehicleIcons = {
       // 图标路径根据后端返回类型动态匹配
       exp_bomber: {
@@ -266,7 +270,7 @@ export default {
             break;
           case 6:
             calculatedX = ( rawPosition.x - 1024 ) / landLength.value;
-            calculatedY = ( landLength.value - 1024 - rawPosition.y ) / landLength.value;
+            calculatedY = ( landLength.value + 1024 - rawPosition.y ) / landLength.value;
             break;
           case 7:
             calculatedX = ( rawPosition.x - 1024 ) / landLength.value;
@@ -407,7 +411,7 @@ export default {
         './src/components/map/Avg eastern europe tankmap.jpg',
         './src/components/map/Avg eastern europe map.jpg'
       ],
-      '芬兰	': [
+      '芬兰': [
         './src/components/map/Avg finland tankmap.jpg',
         './src/components/map/Avg finland map.jpg'
       ],
@@ -659,6 +663,10 @@ export default {
       '西班牙': [
         './src/components/map/Spain map.jpg',
         './src/components/map/Spain map.jpg'
+      ],
+      '莫斯科': [
+        './src/components/map/Moscow map.jpg',
+        './src/components/map/Moscow map.jpg'
       ]
     });
 
@@ -754,9 +762,9 @@ export default {
           label: player.label || `载具${player.id}`,
           high:  player.high || 0,
           currentPos: player.position || { x: -10, y: -10 },
-          speed: player.speed || 0,
-          reload: player.reload || 0,
-          protect: player.protect || 0,
+          speed: player.speed || '0',
+          reload: player.reload || '0',
+          protect_string: player.protect === 1 ? "!!!保护!!!" : " ",
           visible: player.visible !== undefined ? player.visible : false,
           type: player.type
         }))
@@ -969,7 +977,8 @@ export default {
       //复选框变量
       showPlayerId,
       showVehicleName,
-      showHeight
+      showHeight,
+      showReload
       //showSpeed,
     };
   }
