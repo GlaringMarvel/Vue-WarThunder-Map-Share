@@ -96,13 +96,13 @@
     </div>
 
     <div class="preset-buttons">
-      <button @click="setVehiclesSize(10)">无敌小</button>
-      <button @click="setVehiclesSize(15)">图标巨小</button>
-      <button @click="setVehiclesSize(20)">图标超小</button>
-      <button @click="setVehiclesSize(25)">图标小</button>
-      <button @click="setVehiclesSize(30)">图标中</button>
-      <button @click="setVehiclesSize(40)">图标大</button>
-      <button @click="setVehiclesSize(50)">图标超大</button>
+      <button @click="setVehiclesSize(5)">无敌小</button>
+      <button @click="setVehiclesSize(10)">图标巨小</button>
+      <button @click="setVehiclesSize(15)">图标超小</button>
+      <button @click="setVehiclesSize(20)">图标小</button>
+      <button @click="setVehiclesSize(25)">图标中</button>
+      <button @click="setVehiclesSize(30)">图标大</button>
+      <button @click="setVehiclesSize(35)">图标超大</button>
     </div>
 
     <div class="preset-buttons">
@@ -287,6 +287,10 @@ export default {
           case 15: 
             calculatedX = ((landLength.value / 2) - 832 + rawPosition.x) / landLength.value;
             calculatedY = ((landLength.value / 2) - 584 - rawPosition.y) / landLength.value;
+            break;
+          case 16: 
+            calculatedX = rawPosition.x / landLength.value;
+            calculatedY = ( landLength.value + 128 - rawPosition.y ) / landLength.value;
             break;
           default: // 默认公式：保持原有逻辑
             calculatedX = ((landLength.value / 2) + rawPosition.x) / landLength.value;
@@ -667,6 +671,22 @@ export default {
       '莫斯科': [
         './src/components/map/Moscow map.jpg',
         './src/components/map/Moscow map.jpg'
+      ],
+      '马尔维纳斯群岛': [
+        './src/components/map/Falkland Islands map.jpg',
+        './src/components/map/Falkland Islands map.jpg'
+      ],
+      '郑州': [
+        './src/components/map/Zhenzhou map.jpg',
+        './src/components/map/Zhenzhou map.jpg'
+      ],
+      '西西里': [
+        './src/components/map/Sicily map.jpg',
+        './src/components/map/Sicily map.jpg'
+      ],
+      '愚人节活动': [
+        './src/components/map/Big.jpg',
+        './src/components/map/Big.jpg'
       ]
     });
 
